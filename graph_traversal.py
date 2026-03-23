@@ -38,7 +38,26 @@ def bfs(graph, start, target):
     # - Track parent pointers to reconstruct path
     # - Return path from start to target as a list
     
-    pass
+    if start == target:
+        return [start]
+    queue = deque([start])
+    visited = set([start])
+    parent = {start: None}
+
+    while queue:
+        current = queue.popleft()
+        for neighbor in graph.get(current, []):
+            if neighbor not in visited:
+                visited.add(neighbor)
+                parent[neighbor] = current
+                if neighbor == target:
+                    # Reconstruct path
+                    path = [target]
+                    while parent[path[-1]] is not None:
+                        path.append(parent[path[-1]])
+                    return path[::-1]
+                queue.append(neighbor)
+    return []
 
 
 # ============================================================================
@@ -66,7 +85,14 @@ def dfs(graph, start):
     # - Track visited nodes to avoid infinite loops
     # - Return a set of all reachable user IDs
     
-    pass
+    visited = set()
+    stack = [start]
+    while stack:
+        node = stack.pop()
+        if node not in visited:
+            visited.add(node)
+            stack.extend([neighbor for neighbor in graph.get(node, []) if neighbor not in visited])
+    return visited
 
 
 # ============================================================================
